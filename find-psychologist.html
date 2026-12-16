@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Your Psychologist | The Psychology Stem</title>
+  <meta name="description" content="Search psychologists by name, specialty, qualification, city, language, or consultation type and book appointments securely on The Psychology Stem." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="The Psychology Stem Home">
+        <div class="brand-logo-wrap">
+          <img src="logo.png" alt="The Psychology Stem Logo" width="48" height="48" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">The Psychology Stem</span>
+          <span class="brand-tagline">LEARN • UNDERSTAND • GROW</span>
+        </div>
+      </a>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="learn.html" class="nav-link">Learn Psychology</a>
+        <a href="find-psychologist.html" class="nav-link active" aria-current="page">Find Your Psychologist</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
+      </nav>
+
+      <div class="nav-auth-group">
+        <button type="button" id="loginTriggerBtn" class="btn-auth" aria-haspopup="dialog" aria-expanded="false">Log In</button>
+        <button type="button" id="signupTriggerBtn" class="btn-auth" aria-haspopup="dialog" aria-expanded="false">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="breadcrumb">Verified Practitioner Network</span>
+        <h1>Find Your Psychologist</h1>
+        <p>
+          Search by name, specialisation, qualification, or city, filter by consultation preferences, and book online or in-person appointments.
+        </p>
+      </div>
+    </section>
+
+    <section class="section bg-light" aria-labelledby="directory-heading">
+      <div class="container">
+        <div class="info-banner" role="note">
+          <strong>Verification Policy:</strong> Psychologists receive a <em>Verified</em> badge only after administrator review of academic and registration credentials. Profiles below include sample directory previews until live practitioner onboarding is active.
+        </div>
+
+        <!-- A. Search & Multi-Filter Section -->
+        <div class="directory-search-box" id="directoryControls">
+          <h2 id="directory-heading" class="skip-link">Search Psychologists</h2>
+          <div class="directory-search-row">
+            <input
+              type="search"
+              id="psychSearchInput"
+              class="directory-search-input"
+              placeholder="Search psychologists by name, specialty or location..."
+              aria-label="Search psychologists by name, specialty or location"
+            />
+            <button type="button" id="resetDirectoryFilters" class="btn btn-outline btn-sm">Reset Filters</button>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter by specialist category">
+            <button type="button" class="filter-pill active" data-spec-filter="all">All Specialists</button>
+            <button type="button" class="filter-pill" data-spec-filter="Clinical Psychologist">Clinical Psychologist</button>
+            <button type="button" class="filter-pill" data-spec-filter="Counselling Psychologist">Counselling Psychologist</button>
+            <button type="button" class="filter-pill" data-spec-filter="Educational Psychologist">Educational Psychologist</button>
+            <button type="button" class="filter-pill" data-spec-filter="Child Psychologist">Child Psychologist</button>
+            <button type="button" class="filter-pill" data-spec-filter="Addiction Specialist">Addiction Specialist</button>
+            <button type="button" class="filter-pill" data-spec-filter="Marriage and Family Therapist">Marriage &amp; Family Therapist</button>
+            <button type="button" class="filter-pill" data-spec-filter="Neuropsychologist">Neuropsychologist</button>
+          </div>
+
+          <div class="directory-filter-selects">
+            <select id="filterConsultation" class="form-control" aria-label="Filter by consultation type">
+              <option value="all">Consultation: All</option>
+              <option value="Online">Online Consultation</option>
+              <option value="In-Person">In-Person Consultation</option>
+            </select>
+            <select id="filterAvailability" class="form-control" aria-label="Filter by availability">
+              <option value="all">Availability: Any</option>
+              <option value="Available">Available Appointments</option>
+            </select>
+            <select id="filterLanguage" class="form-control" aria-label="Filter by language">
+              <option value="all">Language: All</option>
+              <option value="English">English</option>
+              <option value="Urdu">Urdu</option>
+              <option value="Punjabi">Punjabi</option>
+            </select>
+            <select id="filterExperience" class="form-control" aria-label="Filter by experience">
+              <option value="0">Experience: Any</option>
+              <option value="3">3+ Years</option>
+              <option value="5">5+ Years</option>
+              <option value="8">8+ Years</option>
+            </select>
+            <select id="filterLocation" class="form-control" aria-label="Filter by city or location">
+              <option value="all">Location: All</option>
+              <option value="Lahore">Lahore</option>
+              <option value="Islamabad">Islamabad</option>
+              <option value="Karachi">Karachi</option>
+              <option value="International / Online">International / Online</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- B. Psychologist Profile Cards Grid (Populated & Filterable via JS + API) -->
+        <div id="psychologistDirectoryGrid" class="grid-3"></div>
+
+        <div id="directoryEmptyState" class="empty-state">
+          No psychologists matched your current search or filter criteria. Try resetting filters above.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
+            <img src="logo.png" alt="The Psychology Stem Logo" width="42" height="42" style="border-radius:50%;background:#FFFFFF;" />
+            <h3 style="margin-bottom:0;">The Psychology Stem</h3>
+          </div>
+          <p style="margin-bottom:1rem;">A platform connecting psychology education with practical knowledge and professional psychological services.</p>
+          <div class="social-links footer-social" data-social-container></div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="learn.html">Learn Psychology</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="courses.html">Courses &amp; Webinars</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="find-psychologist.html">Find Your Psychologist</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 The Psychology Stem. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/portal.js"></script>
+</body>
+</html>

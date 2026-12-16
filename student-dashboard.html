@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard | The Psychology Stem</title>
+  <meta name="description" content="Student dashboard for enrolled courses, webinars, psychology notes, saved articles, research resources, SPSS learning, and certificates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="The Psychology Stem Home">
+        <div class="brand-logo-wrap">
+          <img src="logo.png" alt="The Psychology Stem Logo" width="48" height="48" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">The Psychology Stem</span>
+          <span class="brand-tagline">LEARN • UNDERSTAND • GROW</span>
+        </div>
+      </a>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="learn.html" class="nav-link">Learn Psychology</a>
+        <a href="find-psychologist.html" class="nav-link">Find Your Psychologist</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
+      </nav>
+
+      <div class="nav-auth-group">
+        <button type="button" id="loginTriggerBtn" class="btn-auth" aria-haspopup="dialog" aria-expanded="false">Log In</button>
+        <button type="button" id="signupTriggerBtn" class="btn-auth" aria-haspopup="dialog" aria-expanded="false">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="dashboard-shell" data-dashboard-role="student">
+    <div class="container">
+      <div id="dashboardAuthBanner" class="info-banner" role="status">
+        Checking student session status...
+      </div>
+
+      <div class="dashboard-layout">
+        <aside class="dashboard-sidebar" aria-label="Student Dashboard Navigation">
+          <div class="sidebar-role-head">
+            <span class="badge">Student Portal</span>
+            <h1 style="font-size:1.15rem;color:var(--color-dark);margin-top:0.5rem;" id="dashUserName">Student Dashboard</h1>
+          </div>
+          <div class="sidebar-nav">
+            <button type="button" class="sidebar-btn active" data-dash-tab="overview">Overview</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="courses">My Courses</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="webinars">My Webinars</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="notes">Psychology Notes</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="articles">Saved Articles</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="research">Research Resources</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="spss">SPSS Learning</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="certificates">Certificates</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="profile">My Profile</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="settings">Settings</button>
+            <button type="button" class="sidebar-btn" id="dashboardLogoutBtn" style="color:#8A1F1F;">Logout</button>
+          </div>
+        </aside>
+
+        <div class="dashboard-main">
+          <section class="dashboard-panel active" data-dash-panel="overview">
+            <div class="kpi-grid">
+              <div class="kpi-card"><span>Enrolled Courses</span><strong id="kpiEnrolled">0</strong></div>
+              <div class="kpi-card"><span>Upcoming Webinars</span><strong id="kpiWebinars">0</strong></div>
+              <div class="kpi-card"><span>Saved Notes</span><strong id="kpiNotes">0</strong></div>
+              <div class="kpi-card"><span>Certificates</span><strong id="kpiCerts">0</strong></div>
+            </div>
+            <div class="card">
+              <h3>Overview</h3>
+              <p>Track enrolled courses, course progress, upcoming webinars, recently accessed notes, saved resources, and earned certificates.</p>
+              <a href="learn.html" class="btn btn-primary btn-sm">Explore Learn Psychology</a>
+            </div>
+          </section>
+
+          <section class="dashboard-panel" data-dash-panel="courses">
+            <div class="card"><h3>My Enrolled Courses &amp; Progress</h3><div id="studentCoursesList"><p>Sign in with an active backend session to load enrolled courses.</p></div></div>
+          </section>
+
+          <section class="dashboard-panel" data-dash-panel="webinars">
+            <div class="card"><h3>My Registered Webinars</h3><div id="studentWebinarsList"><p>Registered upcoming and recorded webinars will appear here.</p></div></div>
+          </section>
+
+          <section class="dashboard-panel" data-dash-panel="notes">
+            <div class="card"><h3>Bookmarked &amp; Recent Psychology Notes</h3><div id="studentNotesList"><p>Bookmark notes from the Learn Psychology portal to access them quickly here.</p></div></div>
+          </section>
+
+          <section class="dashboard-panel" data-dash-panel="articles">
+            <div class="card"><h3>Saved Articles</h3><p>Saved articles from the Psychology Articles Library appear here once authenticated.</p></div>
+          </section>
+
+          <section class="dashboard-panel" data-dash-panel="research">
+            <div class="card"><h3>Research Resources &amp; Submissions</h3><p>Access APA 7th templates, methodology guides, and review status for your submitted research work.</p><a href="learn.html#research" class="btn btn-outline btn-sm">Go to Research Hub</a></div>
+          </section>
+
+          <section class="dashboard-panel" data-dash-panel="spss">
+            <div class="card"><h3>SPSS Learning Modules</h3><p>Continue tutorials on Variable View, Cronbach&rsquo;s Alpha, t-tests, ANOVA, regression, and output interpretation.</p><a href="learn.html#spss" class="btn btn-outline btn-sm">Open SPSS Tutorials</a></div>
+          </section>
+
+          <section class="dashboard-panel" data-dash-panel="certificates">
+            <div class="card"><h3>Available Certificates</h3><p>Certificates unlock automatically upon 100% completion of verified courses.</p></div>
+          </section>
+
+          <section class="dashboard-panel" data-dash-panel="profile">
+            <div class="card">
+              <h3>Edit Student Profile</h3>
+              <form id="studentProfileForm" class="auth-form" style="margin-top:1rem;" novalidate>
+                <div class="form-grid">
+                  <div class="form-group"><label class="form-label" for="stuInst">University / Institution</label><input type="text" id="stuInst" class="form-control" placeholder="Institution name" /></div>
+                  <div class="form-group"><label class="form-label" for="stuProg">Degree Programme</label><input type="text" id="stuProg" class="form-control" placeholder="e.g., BS Psychology" /></div>
+                  <div class="form-group"><label class="form-label" for="stuSem">Current Semester</label><input type="text" id="stuSem" class="form-control" placeholder="e.g., Semester 6" /></div>
+                </div>
+                <div><button type="submit" class="btn btn-primary btn-sm">Save Profile</button></div>
+                <div id="studentProfileStatus" class="form-status" role="status"></div>
+              </form>
+            </div>
+          </section>
+
+          <section class="dashboard-panel" data-dash-panel="settings">
+            <div class="card"><h3>Account Settings &amp; Privacy</h3><p>Manage notifications or request account deletion in accordance with our <a href="privacy-policy.html" style="color:var(--color-primary);font-weight:600;text-decoration:underline;">Privacy Policy</a>.</p></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
+            <img src="logo.png" alt="The Psychology Stem Logo" width="42" height="42" style="border-radius:50%;background:#FFFFFF;" />
+            <h3 style="margin-bottom:0;">The Psychology Stem</h3>
+          </div>
+          <p style="margin-bottom:1rem;">A platform connecting psychology education with practical knowledge and professional psychological services.</p>
+          <div class="social-links footer-social" data-social-container></div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="learn.html">Learn Psychology</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="courses.html">Courses &amp; Webinars</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="find-psychologist.html">Find Your Psychologist</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 The Psychology Stem. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psychologist Profile &amp; Appointment Booking | The Psychology Stem</title>
+  <meta name="description" content="View psychologist credentials, available appointment times, verified client reviews, and book online or in-person consultations on The Psychology Stem." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="The Psychology Stem Home">
+        <div class="brand-logo-wrap">
+          <img src="logo.png" alt="The Psychology Stem Logo" width="48" height="48" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">The Psychology Stem</span>
+          <span class="brand-tagline">LEARN • UNDERSTAND • GROW</span>
+        </div>
+      </a>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="learn.html" class="nav-link">Learn Psychology</a>
+        <a href="find-psychologist.html" class="nav-link active">Find Your Psychologist</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
+      </nav>
+
+      <div class="nav-auth-group">
+        <button type="button" id="loginTriggerBtn" class="btn-auth" aria-haspopup="dialog" aria-expanded="false">Log In</button>
+        <button type="button" id="signupTriggerBtn" class="btn-auth" aria-haspopup="dialog" aria-expanded="false">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="section bg-light">
+    <div class="container">
+      <div style="margin-bottom:1.25rem;">
+        <a href="find-psychologist.html" class="card-link">&larr; Back to Psychologist Directory</a>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Left: Full Profile Details -->
+        <div id="profileDetailsContainer" class="card" style="padding:2.25rem;">
+          <p>Loading psychologist profile...</p>
+        </div>
+
+        <!-- Right: Book an Appointment & Payment Checkout -->
+        <div id="book" class="form-card">
+          <span class="badge" style="margin-bottom:0.6rem;">Appointment &amp; Payment</span>
+          <h2 style="font-family:var(--font-heading);font-size:1.45rem;color:var(--color-dark);margin-bottom:0.4rem;">
+            Book an Appointment
+          </h2>
+          <p style="color:var(--color-text-muted);font-size:0.92rem;margin-bottom:1.25rem;">
+            Server-side availability check prevents double booking. Appointments are confirmed after payment gateway verification.
+          </p>
+
+          <form id="bookingForm" novalidate>
+            <div class="auth-form">
+              <div class="form-group">
+                <label class="form-label" for="bookingType">Consultation Type <span aria-hidden="true">*</span></label>
+                <select id="bookingType" class="form-control" required>
+                  <option value="Online">Online Consultation (Video / Voice / Messaging)</option>
+                  <option value="In-Person">In-Person Consultation</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="bookingDate">Select Date <span aria-hidden="true">*</span></label>
+                <input type="date" id="bookingDate" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="bookingTime">Select Available Time <span aria-hidden="true">*</span></label>
+                <select id="bookingTime" class="form-control" required>
+                  <option value="">Choose an available slot</option>
+                  <option value="10:00">10:00 AM</option>
+                  <option value="11:30">11:30 AM</option>
+                  <option value="14:00">02:00 PM</option>
+                  <option value="16:00">04:00 PM</option>
+                  <option value="18:30">06:30 PM</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="bookingReason">Reason for Consultation (Optional)</label>
+                <textarea id="bookingReason" class="form-control" style="min-height:86px;" placeholder="Share any brief context you would like your psychologist to know before the session..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Select Payment Method <span aria-hidden="true">*</span></label>
+                <div class="payment-options">
+                  <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="JazzCash" checked />
+                    <span><strong>JazzCash</strong><br /><small style="color:var(--color-text-muted);">Pakistan Mobile Wallet</small></span>
+                  </label>
+                  <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="Easypaisa" />
+                    <span><strong>Easypaisa</strong><br /><small style="color:var(--color-text-muted);">Pakistan Mobile Wallet</small></span>
+                  </label>
+                  <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="Stripe / Card" />
+                    <span><strong>Visa / Mastercard</strong><br /><small style="color:var(--color-text-muted);">Local &amp; International Cards</small></span>
+                  </label>
+                  <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="Bank Transfer" />
+                    <span><strong>Bank Transfer</strong><br /><small style="color:var(--color-text-muted);">Supported Accounts</small></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="summary-box" id="bookingSummaryBox">
+                <div class="summary-row"><span>Practitioner</span><strong id="summaryPsychName">—</strong></div>
+                <div class="summary-row"><span>Consultation Type</span><span id="summaryType">Online</span></div>
+                <div class="summary-row"><span>Date &amp; Time</span><span id="summaryDateTime">Select date &amp; time</span></div>
+                <div class="summary-row total"><span>Appointment Fee</span><strong id="summaryFee">—</strong></div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Review &amp; Confirm Appointment</button>
+              <div id="bookingStatus" class="form-status" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Client Reviews Section -->
+      <section class="card" style="margin-top:2rem;padding:2.25rem;" aria-labelledby="reviews-heading">
+        <h2 id="reviews-heading" style="font-family:var(--font-heading);font-size:1.35rem;color:var(--color-dark);margin-bottom:0.5rem;">
+          Client Reviews
+        </h2>
+        <p style="color:var(--color-text-muted);font-size:0.92rem;margin-bottom:1.25rem;">
+          Only verified clients with completed appointments can submit reviews.
+        </p>
+        <div id="profileReviewsList" class="grid-3" style="margin-bottom:1.5rem;"></div>
+
+        <form id="reviewForm" class="summary-box" style="margin-bottom:0;" novalidate>
+          <h3 style="font-size:1.05rem;color:var(--color-dark);margin-bottom:0.75rem;">Submit Verified Client Feedback</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="reviewRating">Star Rating</label>
+              <select id="reviewRating" class="form-control">
+                <option value="5">5 Stars — Excellent</option>
+                <option value="4">4 Stars — Very Good</option>
+                <option value="3">3 Stars — Good</option>
+                <option value="2">2 Stars — Fair</option>
+                <option value="1">1 Star — Needs Improvement</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reviewText">Written Feedback</label>
+              <input type="text" id="reviewText" class="form-control" placeholder="Share your experience after a completed session..." required />
+            </div>
+          </div>
+          <div style="margin-top:0.85rem;">
+            <button type="submit" class="btn btn-outline btn-sm">Submit Review</button>
+          </div>
+          <div id="reviewStatus" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
+            <img src="logo.png" alt="The Psychology Stem Logo" width="42" height="42" style="border-radius:50%;background:#FFFFFF;" />
+            <h3 style="margin-bottom:0;">The Psychology Stem</h3>
+          </div>
+          <p style="margin-bottom:1rem;">A platform connecting psychology education with practical knowledge and professional psychological services.</p>
+          <div class="social-links footer-social" data-social-container></div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="learn.html">Learn Psychology</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="courses.html">Courses &amp; Webinars</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="find-psychologist.html">Find Your Psychologist</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 The Psychology Stem. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/portal.js"></script>
+</body>
+</html>

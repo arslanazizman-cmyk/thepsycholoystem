@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psychologist Dashboard | The Psychology Stem</title>
+  <meta name="description" content="Practitioner dashboard for verified psychologists to manage profile, appointments, availability, client messages, consultations, reviews, and earnings." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="The Psychology Stem Home">
+        <div class="brand-logo-wrap">
+          <img src="logo.png" alt="The Psychology Stem Logo" width="48" height="48" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">The Psychology Stem</span>
+          <span class="brand-tagline">LEARN • UNDERSTAND • GROW</span>
+        </div>
+      </a>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="learn.html" class="nav-link">Learn Psychology</a>
+        <a href="find-psychologist.html" class="nav-link">Find Your Psychologist</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
+      </nav>
+
+      <div class="nav-auth-group">
+        <button type="button" id="loginTriggerBtn" class="btn-auth" aria-haspopup="dialog" aria-expanded="false">Log In</button>
+        <button type="button" id="signupTriggerBtn" class="btn-auth" aria-haspopup="dialog" aria-expanded="false">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="dashboard-shell" data-dashboard-role="psychologist">
+    <div class="container">
+      <div id="dashboardAuthBanner" class="info-banner" role="status">
+        Checking psychologist session and verification status...
+      </div>
+
+      <div class="dashboard-layout">
+        <aside class="dashboard-sidebar" aria-label="Psychologist Dashboard Navigation">
+          <div class="sidebar-role-head">
+            <span class="badge">Practitioner Portal</span>
+            <h1 style="font-size:1.15rem;color:var(--color-dark);margin-top:0.5rem;" id="dashUserName">Psychologist Dashboard</h1>
+          </div>
+          <div class="sidebar-nav">
+            <button type="button" class="sidebar-btn active" data-dash-tab="overview">Overview</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="profile">My Profile</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="appointments">Appointments</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="calendar">Appointment Calendar</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="availability">Availability</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="clients">Clients</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="messages">Messages</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="calls">Voice and Video Calls</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="reviews">Reviews</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="earnings">Earnings</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="payments">Payment History</button>
+            <button type="button" class="sidebar-btn" data-dash-tab="settings">Settings</button>
+            <button type="button" class="sidebar-btn" id="dashboardLogoutBtn" style="color:#8A1F1F;">Logout</button>
+          </div>
+        </aside>
+
+        <div class="dashboard-main">
+          <section class="dashboard-panel active" data-dash-panel="overview">
+            <div class="kpi-grid">
+              <div class="kpi-card"><span>Total Appointments</span><strong>0</strong></div>
+              <div class="kpi-card"><span>Upcoming</span><strong>0</strong></div>
+              <div class="kpi-card"><span>Pending Requests</span><strong>0</strong></div>
+              <div class="kpi-card"><span>Monthly Earnings</span><strong>PKR 0</strong></div>
+            </div>
+            <div class="card">
+              <h3>Practice Overview</h3>
+              <p>Only verified psychologists appear in the public directory or accept bookings. Client records are strictly isolated per assigned consultation.</p>
+            </div>
+          </section>
+
+          <section class="dashboard-panel" data-dash-panel="profile">
+            <div class="card">
+              <h3>Manage Professional Profile</h3>
+              <form id="psychProfileForm" class="auth-form" style="margin-top:1rem;" novalidate>
+                <div class="form-grid">
+                  <div class="form-group"><label class="form-label" for="ppTitle">Professional Title</label><input type="text" id="ppTitle" class="form-control" placeholder="Clinical Psychologist" /></div>
+                  <div class="form-group"><label class="form-label" for="ppFee">Consultation Fee (PKR)</label><input type="number" id="ppFee" class="form-control" placeholder="3500" /></div>
+                  <div class="form-group"><label class="form-label" for="ppQual">Qualifications</label><input type="text" id="ppQual" class="form-control" placeholder="MS Clinical Psychology, PhD" /></div>
+                  <div class="form-group"><label class="form-label" for="ppSpec">Specialisations</label><input type="text" id="ppSpec" class="form-control" placeholder="CBT, Anxiety, Assessment" /></div>
+                  <div class="form-group full-width"><label class="form-label" for="ppBio">Professional Biography</label><textarea id="ppBio" class="form-control" placeholder="Clinical background and therapeutic approaches..."></textarea></div>
+                </div>
+                <div><button type="submit" class="btn btn-primary btn-sm">Update Profile</button></div>
+                <div id="psychProfileStatus" class="form-status" role="status"></div>
+              </form>
+            </div>
+          </section>
+
+          <section class="dashboard-panel" data-dash-panel="appointments">
+            <div class="card">
+              <h3>Appointments &amp; Requests</h3>
+              <div class="table-wrap" style="margin-top:1rem;">
+                <table class="data-table">
+                  <thead><tr><th>Client</th><th>Type</th><th>Date &amp; Time</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody id="psychAppointmentsBody"><tr><td colspan="5">Authenticate as a verified psychologist to view assigned appointments.</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="dashboard-panel" data-dash-panel="calendar"><div class="card"><h3>Appointment Calendar</h3><p>Weekly confirmed and pending consultation schedule.</p></div></section>
+
+          <section class="dashboard-panel" data-dash-panel="availability">
+            <div class="card">
+              <h3>Manage Weekly Availability</h3>
+              <form id="availabilityForm" class="auth-form" style="margin-top:1rem;" novalidate>
+                <div class="form-grid">
+                  <div class="form-group"><label class="form-label" for="availDay">Day</label><select id="availDay" class="form-control"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div>
+                  <div class="form-group"><label class="form-label" for="availSlots">Available Slots (Comma-separated)</label><input type="text" id="availSlots" class="form-control" value="10:00, 11:30, 14:00, 16:00" /></div>
+                </div>
+                <div><button type="submit" class="btn btn-primary btn-sm">Save Availability</button></div>
+                <div id="availStatus" class="form-status" role="status"></div>
+              </form>
+            </div>
+          </section>
+
+          <section class="dashboard-panel" data-dash-panel="clients"><div class="card"><h3>Authorised Client List</h3><p>Access is restricted strictly to clients with confirmed consultations assigned to you.</p></div></section>
+
+          <section class="dashboard-panel" data-dash-panel="messages">
+            <div class="comm-box">
+              <h3>Private Client Messaging</h3>
+              <p style="color:var(--color-text-muted);font-size:0.9rem;margin-bottom:1rem;">Only the assigned client and psychologist can read or send messages for an active consultation.</p>
+              <div class="chat-thread" id="psychChatThread"><p style="color:var(--color-text-muted);">Select an active confirmed appointment via the backend API to load conversation history.</p></div>
+              <form id="psychChatForm" style="display:flex;gap:0.65rem;">
+                <input type="text" id="psychChatInput" class="form-control" style="flex:1;" placeholder="Write a confidential clinical message..." />
+                <button type="submit" class="btn btn-primary btn-sm">Send</button>
+              </form>
+              <div id="psychChatStatus" class="form-status" role="status"></div>
+            </div>
+          </section>
+
+          <section class="dashboard-panel" data-dash-panel="calls">
+            <div class="comm-box">
+              <h3>Voice &amp; Video Consultations (WebRTC)</h3>
+              <div class="call-bar">
+                <div><span class="call-status-dot"></span><strong id="callStateText">WebRTC Signaling Idle — Configure TURN/Signaling Server in .env</strong></div>
+                <div style="display:flex;gap:0.5rem;">
+                  <button type="button" class="btn btn-primary btn-sm" data-webrtc-start="audio">Start Voice Call</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-webrtc-start="video">Start Video Call</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-webrtc-end>End Call</button>
+                </div>
+              </div>
+              <div id="callNotice" class="form-status info" style="display:block;">Real-time voice/video calls connect via the configured WebRTC signaling endpoint and STUN/TURN credentials; no simulated calls are faked.</div>
+            </div>
+          </section>
+
+          <section class="dashboard-panel" data-dash-panel="reviews"><div class="card"><h3>Verified Client Reviews</h3><p>Reviews submitted by verified clients after completed sessions appear here.</p></div></section>
+          <section class="dashboard-panel" data-dash-panel="earnings"><div class="card"><h3>Earnings Overview</h3><p>Verified consultation payouts and monthly totals appear here.</p></div></section>
+          <section class="dashboard-panel" data-dash-panel="payments"><div class="card"><h3>Payment History</h3><p>Confirmed gateway transactions (JazzCash, Easypaisa, Stripe/Card, Bank Transfer).</p></div></section>
+          <section class="dashboard-panel" data-dash-panel="settings"><div class="card"><h3>Account &amp; Security Settings</h3><p>Manage password, confidentiality notices, and account preferences.</p></div></section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
+            <img src="logo.png" alt="The Psychology Stem Logo" width="42" height="42" style="border-radius:50%;background:#FFFFFF;" />
+            <h3 style="margin-bottom:0;">The Psychology Stem</h3>
+          </div>
+          <p style="margin-bottom:1rem;">A platform connecting psychology education with practical knowledge and professional psychological services.</p>
+          <div class="social-links footer-social" data-social-container></div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="learn.html">Learn Psychology</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="courses.html">Courses &amp; Webinars</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="find-psychologist.html">Find Your Psychologist</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 The Psychology Stem. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/portal.js"></script>
+</body>
+</html>

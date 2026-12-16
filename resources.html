@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psychology Resources | The Psychology Stem</title>
+  <meta name="description" content="Explore psychology resources on psychological assessment, DSM-5-TR diagnosis, study notes, psychological tests, research statistics, and professional development." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="The Psychology Stem Home">
+        <div class="brand-logo-wrap">
+          <img src="logo.png" alt="The Psychology Stem Logo" width="48" height="48" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">The Psychology Stem</span>
+          <span class="brand-tagline">LEARN • UNDERSTAND • GROW</span>
+        </div>
+      </a>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="learn.html" class="nav-link active">Learn Psychology</a>
+        <a href="find-psychologist.html" class="nav-link">Find Your Psychologist</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
+      </nav>
+
+      <div class="nav-auth-group">
+        <button type="button" id="loginTriggerBtn" class="btn-auth" aria-haspopup="dialog" aria-expanded="false">Log In</button>
+        <button type="button" id="signupTriggerBtn" class="btn-auth" aria-haspopup="dialog" aria-expanded="false">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="breadcrumb">Knowledge Library</span>
+        <h1>Psychology Resources</h1>
+        <p>
+          Access organised learning material, assessment frameworks, diagnostic summaries, and research guides to strengthen your psychological knowledge.
+        </p>
+      </div>
+    </section>
+
+    <section class="section bg-white" aria-labelledby="resource-library-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="resource-library-heading">Core Resource Categories</h2>
+          <p>Filter by category or search specific psychological topics and tools.</p>
+        </div>
+
+        <div class="filter-bar" data-filter-scope="resourcesGrid">
+          <div class="filter-pills" role="group" aria-label="Filter psychology resources">
+            <button type="button" class="filter-pill active" data-filter="all">All Resources</button>
+            <button type="button" class="filter-pill" data-filter="assessment">Assessment &amp; Tests</button>
+            <button type="button" class="filter-pill" data-filter="diagnosis">DSM-5-TR</button>
+            <button type="button" class="filter-pill" data-filter="notes">Study Notes</button>
+            <button type="button" class="filter-pill" data-filter="research">Research &amp; Stats</button>
+            <button type="button" class="filter-pill" data-filter="development">Professional Dev</button>
+          </div>
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" class="search-input" placeholder="Search resources..." aria-label="Search resources" />
+          </div>
+        </div>
+
+        <div id="resourcesGrid" class="grid-3">
+          <article id="assessment" class="card" data-category="assessment">
+            <div class="card-meta">
+              <span class="badge">Assessment</span>
+              <span class="badge badge-outline">Clinical Skills</span>
+            </div>
+            <h3>Psychological Assessment</h3>
+            <p>Learn assessment procedures, clinical interview techniques, behavioural observation, and structured report writing.</p>
+            <ul class="card-list">
+              <li>Clinical intake &amp; history-taking template</li>
+              <li>Mental Status Examination (MSE) checklist</li>
+              <li>Psychological report structure &amp; ethics</li>
+            </ul>
+            <div class="card-footer">
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-modal-title="Psychological Assessment Guide"
+                data-modal-subtitle="Procedures, Interviewing &amp; Report Writing"
+                data-modal-body="<p style='margin-bottom:0.85rem;color:#34483B;'>A structured psychological assessment integrates clinical interviewing, collateral information, behavioural observations, and standardised testing.</p><ul class='card-list'><li><strong>1. Referral &amp; Reason for Assessment:</strong> Clarify the clinical, educational, or diagnostic question.</li><li><strong>2. Clinical Interview &amp; MSE:</strong> Gather developmental, medical, social, and psychiatric history alongside current presentation.</li><li><strong>3. Integrative Report:</strong> Synthesise findings into clear strengths, clinical impressions, and actionable recommendations.</li></ul>"
+                data-modal-href="contact.html?topic=Resources&subject=Psychological%20Assessment%20Materials"
+                data-modal-cta="Request Full Study Pack"
+              >
+                Preview Outline
+              </button>
+            </div>
+          </article>
+
+          <article id="dsm5" class="card" data-category="diagnosis">
+            <div class="card-meta">
+              <span class="badge">DSM-5-TR</span>
+              <span class="badge badge-outline">Diagnosis</span>
+            </div>
+            <h3>DSM-5-TR &amp; Diagnosis</h3>
+            <p>Explore diagnostic criteria, symptom clusters, specifiers, and classification of psychological disorders.</p>
+            <ul class="card-list">
+              <li>Depressive, bipolar, and anxiety disorders</li>
+              <li>Trauma, obsessive-compulsive, and neurodevelopmental criteria</li>
+              <li>Differential diagnosis &amp; rule-out considerations</li>
+            </ul>
+            <div class="card-footer">
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-modal-title="DSM-5-TR &amp; Diagnostic Classification"
+                data-modal-subtitle="Criteria, Specifiers &amp; Differential Reasoning"
+                data-modal-body="<p style='margin-bottom:0.85rem;color:#34483B;'>DSM-5-TR provides shared clinical language for diagnosing mental health conditions while emphasising developmental, cultural, and contextual factors.</p><ul class='card-list'><li><strong>Criteria &amp; Duration:</strong> Verify symptom count, onset, and duration thresholds.</li><li><strong>Clinical Significance:</strong> Assess functional impairment across occupational, social, or academic domains.</li><li><strong>Rule-Outs:</strong> Exclude substance-induced and general medical explanations before confirming primary diagnosis.</li></ul>"
+                data-modal-href="contact.html?topic=Resources&subject=DSM-5-TR%20Reference%20Notes"
+                data-modal-cta="Request Reference Guide"
+              >
+                Preview Outline
+              </button>
+            </div>
+          </article>
+
+          <article id="study-notes" class="card" data-category="notes">
+            <div class="card-meta">
+              <span class="badge">Study Notes</span>
+              <span class="badge badge-outline">Students</span>
+            </div>
+            <h3>Study Notes &amp; Materials</h3>
+            <p>Access organised psychology notes, theory summaries, and exam revision material designed for psychology students.</p>
+            <ul class="card-list">
+              <li>Cognitive, social, and biological psychology</li>
+              <li>Theories of personality &amp; psychotherapy models</li>
+              <li>Concise exam-focused revision sheets</li>
+            </ul>
+            <div class="card-footer">
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-modal-title="Organised Psychology Study Notes"
+                data-modal-subtitle="Core Modules for Undergraduate &amp; Graduate Learners"
+                data-modal-body="<p style='margin-bottom:0.85rem;color:#34483B;'>Our student study notes distill dense textbook chapters into clear conceptual maps, key empirical studies, and applied clinical examples.</p><ul class='card-list'><li><strong>Foundational Modules:</strong> Biopsychology, Learning &amp; Memory, Sensation &amp; Perception.</li><li><strong>Applied Modules:</strong> Abnormal Psychology, Counselling Theories, Health Psychology.</li><li><strong>Revision Aids:</strong> Glossary flashcards and comparative theory tables.</li></ul>"
+                data-modal-href="contact.html?topic=Resources&subject=Student%20Study%20Notes"
+                data-modal-cta="Request Study Notes"
+              >
+                Preview Outline
+              </button>
+            </div>
+          </article>
+
+          <article id="tests" class="card" data-category="assessment">
+            <div class="card-meta">
+              <span class="badge">Psychological Tests</span>
+              <span class="badge badge-outline">Psychometrics</span>
+            </div>
+            <h3>Psychological Tests</h3>
+            <p>Explore psychological assessment tools, psychometric properties, administration standards, and appropriate applications.</p>
+            <ul class="card-list">
+              <li>Cognitive &amp; intelligence batteries overview</li>
+              <li>Mood, anxiety, and symptom rating scales</li>
+              <li>Personality inventories &amp; validity indicators</li>
+            </ul>
+            <div class="card-footer">
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-modal-title="Psychological Assessment Tools"
+                data-modal-subtitle="Selection, Administration &amp; Ethical Use"
+                data-modal-body="<p style='margin-bottom:0.85rem;color:#34483B;'>Responsible test use requires matching a validated instrument to the referral question and interpreting scores within cultural and normative context.</p><ul class='card-list'><li><strong>Screening Scales:</strong> Brief symptom measures for intake and progress monitoring.</li><li><strong>Cognitive &amp; Achievement:</strong> Standardised measures requiring supervised qualification.</li><li><strong>Psychometric Check:</strong> Always review normative sample, reliability, and cultural fairness.</li></ul>"
+                data-modal-href="contact.html?topic=Resources&subject=Psychological%20Tests%20Overview"
+                data-modal-cta="Inquire About Workshops"
+              >
+                Preview Outline
+              </button>
+            </div>
+          </article>
+
+          <article id="research" class="card" data-category="research">
+            <div class="card-meta">
+              <span class="badge">Research &amp; Statistics</span>
+              <span class="badge badge-outline">Methodology</span>
+            </div>
+            <h3>Research &amp; Statistics</h3>
+            <p>Develop knowledge of research methods, psychometric evaluation, experimental control, and statistical analysis.</p>
+            <ul class="card-list">
+              <li>Choosing statistical tests (t-test, ANOVA, regression)</li>
+              <li>Internal, external, and construct validity</li>
+              <li>APA style reporting &amp; thesis structure</li>
+            </ul>
+            <div class="card-footer">
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-modal-title="Research Methods &amp; Statistical Analysis"
+                data-modal-subtitle="From Research Question to Data Interpretation"
+                data-modal-body="<p style='margin-bottom:0.85rem;color:#34483B;'>Clear research methodology empowers both student researchers and evidence-based practitioners to evaluate psychological literature critically.</p><ul class='card-list'><li><strong>Design Selection:</strong> Aligning hypotheses with between-subjects, within-subjects, or correlational designs.</li><li><strong>Data Analysis:</strong> Checking assumptions, interpreting p-values alongside effect sizes and confidence intervals.</li><li><strong>Psychometrics:</strong> Cronbach's alpha, test-retest reliability, and construct validation.</li></ul>"
+                data-modal-href="contact.html?topic=Resources&subject=Research%20and%20Statistics%20Support"
+                data-modal-cta="Request Research Guide"
+              >
+                Preview Outline
+              </button>
+            </div>
+          </article>
+
+          <article id="development" class="card" data-category="development">
+            <div class="card-meta">
+              <span class="badge">Professional Development</span>
+              <span class="badge badge-outline">Early Career</span>
+            </div>
+            <h3>Professional Development</h3>
+            <p>Improve practical clinical and academic skills through workshops, case formulation exercises, and continuing training.</p>
+            <ul class="card-list">
+              <li>Case conceptualisation across CBT &amp; integrative models</li>
+              <li>Therapeutic alliance &amp; reflective practice</li>
+              <li>Career pathways in clinical, counselling, and research psychology</li>
+            </ul>
+            <div class="card-footer">
+              <a href="courses.html" class="btn btn-primary btn-sm">Explore Courses &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-state" data-empty-for="resourcesGrid">
+          No resources matched your filter. Try clearing the search box or choosing "All Resources".
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="resources-cta-heading">
+      <div class="container cta-content">
+        <h2 id="resources-cta-heading">Looking for Guided Training?</h2>
+        <p>Join our structured courses and live webinars to apply these resources with expert instruction.</p>
+        <a href="courses.html" class="btn btn-white">View Courses &amp; Webinars</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Preview Modal -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
+      <h3 id="modalTitle">Resource Preview</h3>
+      <p id="modalSubtitle" style="color:#39805C;font-weight:600;font-size:0.9rem;margin-bottom:1rem;"></p>
+      <div id="modalBody"></div>
+      <div style="margin-top:1.5rem;display:flex;justify-content:flex-end;">
+        <a id="modalAction" href="contact.html" class="btn btn-primary btn-sm">Inquire Now</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
+            <img src="logo.png" alt="The Psychology Stem Logo" width="42" height="42" style="border-radius:50%;background:#FFFFFF;" />
+            <h3 style="margin-bottom:0;">The Psychology Stem</h3>
+          </div>
+          <p style="margin-bottom:1rem;">A platform connecting psychology education with practical knowledge and professional psychological services.</p>
+          <div class="social-links footer-social" data-social-container></div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="learn.html">Learn Psychology</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="courses.html">Courses &amp; Webinars</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="find-psychologist.html">Find Your Psychologist</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 The Psychology Stem. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
